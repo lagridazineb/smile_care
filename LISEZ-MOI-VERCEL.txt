@@ -1,0 +1,49 @@
+SMILECARE : METTRE EN LIGNE SUR VERCEL (le plus simple)
+=======================================================
+
+Ce dossier est COMPLET : site + serveur ensemble. Il n'y a qu'UN seul projet a envoyer.
+Il faut seulement avoir Node.js installe sur l'ordinateur (https://nodejs.org, version LTS).
+
+
+ETAPE A - Preparer Vercel (une seule fois)
+------------------------------------------
+1. Allez sur vercel.com > votre projet > Settings > Environment Variables.
+2. Ajoutez ces 5 variables (nom = valeur) :
+     DATABASE_URL         = l'adresse Turso (commence par libsql://)
+     DATABASE_AUTH_TOKEN  = le jeton Turso
+     ADMIN_PASSWORD       = le mot de passe admin que VOUS choisissez
+     JWT_SECRET           = un long texte au hasard (40 lettres/chiffres ou plus)
+     SEED_DEMO            = false
+3. Settings > General > Framework Preset : choisir "Vite" puis Save.
+
+
+ETAPE B - Envoyer le projet
+---------------------------
+1. Dezippez ce dossier sur votre ordinateur.
+2. Double-cliquez sur le fichier : DEPLOYER-SUR-VERCEL.bat
+3. Une fenetre noire s'ouvre. Repondez aux questions :
+     - "Log in to Vercel" : une page web s'ouvre, connectez-vous, puis revenez a la fenetre.
+     - "Set up and deploy?"            -> Y  (puis Entree)
+     - "Which scope?"                  -> Entree
+     - "Link to existing project?"     -> Y  (puis choisissez votre projet SmileCare)
+     - "Want to modify these settings?"-> N
+4. Attendez. A la fin vous voyez "Production: https://....vercel.app".
+
+Pour les prochaines mises a jour : double-cliquez simplement sur le .bat, il n'y a plus de questions.
+
+
+ETAPE C - Verifier
+------------------
+1. Ouvrez  https://VOTRE-SITE.vercel.app/            -> le site SmileCare
+2. Ouvrez  https://VOTRE-SITE.vercel.app/api/health -> doit afficher {"ok":true,...}
+3. Ouvrez  https://VOTRE-SITE.vercel.app/admin/login
+   Identifiant : admin    Mot de passe : votre ADMIN_PASSWORD
+4. Menu "Parametrage" : saisissez le nom du docteur et les coordonnees du cabinet.
+
+
+EN CAS DE PROBLEME
+------------------
+- "Cannot GET /"       -> Etape A.3 : Framework Preset doit etre "Vite", puis relancez le .bat.
+- /api/health = erreur -> verifiez DATABASE_URL et DATABASE_AUTH_TOKEN (etape A.2), puis relancez le .bat.
+- Les variables ne comptent que pour un NOUVEL envoi : apres les avoir changees, relancez le .bat.
+- Un client = un projet Vercel + une base Turso (ses donnees restent separees des autres).

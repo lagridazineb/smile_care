@@ -119,25 +119,25 @@ Voir **DEPLOIEMENT_VERCEL.md** (Vercel + base Turso gratuite).
 
 ## Backend (nouveau)
 
-Un backend **Express + SQLite** est fourni dans `/server` : données persistantes, mots de passe hashés (bcrypt),
+Un backend **Express + SQLite** est fourni dans `/api/_lib` : données persistantes, mots de passe hashés (bcrypt),
 sessions JWT, rôles admin / assistante appliqués côté serveur, et blocage des doubles réservations.
 
 ```bash
-npm run setup      # installe le front ET le backend
+npm install        # installe le front ET le backend
 npm run dev:all    # front (http://localhost:5173) + API (http://localhost:4000)
 ```
 
 Production : `npm start` compile le front puis le serveur le sert avec l'API sur http://localhost:4000.
 
-- Configuration : copier `server/.env.example` vers `server/.env` (port, `ADMIN_PASSWORD`, `JWT_SECRET`, ...).
-- Comptes créés au premier démarrage : `admin` / `1234` et `assistante` / `1234`. **Changez ces mots de passe avant livraison** (`ADMIN_PASSWORD` dans `server/.env`).
-- Base : fichier SQLite local `server/data/smilecare.db` par défaut, ou une base Turso en ligne via `DATABASE_URL` (réinitialiser : `npm run reset-db --prefix server`).
+- Configuration : copier ``.env.example` vers ``.env`` (port, `ADMIN_PASSWORD`, `JWT_SECRET`, ...).
+- Comptes créés au premier démarrage : `admin` / `1234` et `assistante` / `1234`. **Changez ces mots de passe avant livraison** (`ADMIN_PASSWORD` dans ``.env``).
+- Base : fichier SQLite local `data/smilecare.db` par défaut, ou une base Turso en ligne via `DATABASE_URL` (réinitialiser : `npm run reset-db`).
 - Sans backend lancé, le site fonctionne en **mode local** (données dans le navigateur) ; la barre du haut indique « Serveur connecté » ou « Mode local ».
 - Un seul docteur par cabinet : son nom se règle dans **Paramétrage > Nom du docteur** et s'affiche partout (site, agenda, dossiers...).
 
 ## Livrer SmileCare à un client
 
-1. `cd server`, copier `.env.example` en `.env`, mettre un `ADMIN_PASSWORD` et un `JWT_SECRET` propres au client. `SEED_DEMO=false` donne un cabinet **vierge** (aucun patient fictif).
-2. `npm run setup`, puis `npm start` : le site et l'API tournent sur http://localhost:4000 (en version web, hébergez-le sur un serveur ; en version locale, laissez-le sur l'ordinateur du cabinet).
+1. copier `.env.example` en `.env`, mettre un `ADMIN_PASSWORD` et un `JWT_SECRET` propres au client. `SEED_DEMO=false` donne un cabinet **vierge** (aucun patient fictif).
+2. `npm install`, puis `npm start` : le site et l'API tournent sur http://localhost:4000 (en version web, hébergez-le sur un serveur ; en version locale, laissez-le sur l'ordinateur du cabinet).
 3. Le client se connecte en admin, ouvre **Paramétrage** et saisit le nom du docteur, le nom du cabinet, l'adresse, le téléphone, l'e-mail et les horaires.
 4. Pour une démonstration commerciale avec de fausses données : `SEED_DEMO=true` côté serveur et `VITE_DEMO_DATA=true` au build du front.

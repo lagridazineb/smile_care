@@ -7,9 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "setup": "npm install && npm install --prefix server",
-    "api": "npm run dev --prefix server",
-    "start": "npm run build && npm start --prefix server",
+    "api": "node --watch api/_lib/index.js",
+    "start": "npm run build && node api/_lib/index.js",
+    "reset-db": "node api/_lib/reset.js",
     "dev:all": "concurrently -k -n WEB,API -c cyan,green \"npm run dev\" \"npm run api\""
   },
   "dependencies": {

@@ -1,6 +1,6 @@
 # Mettre SmileCare en ligne sur Vercel (site + serveur + base de données)
 
-Vercel héberge le site **et** le serveur (dossier `api/`). Il manque seulement une base de données :
+Vercel héberge le site **et** le serveur (dossier `api/`, tout est dedans). Il manque seulement une base de données :
 les fichiers de Vercel sont effacés à chaque déploiement, on utilise donc **Turso** (gratuit, compatible SQLite).
 
 ## 1. Créer la base de données (5 minutes)
@@ -31,6 +31,7 @@ Les variables ne s'appliquent qu'aux **nouveaux** déploiements : Vercel > Deplo
 - Dans **Paramétrage**, renseignez le nom du docteur et les coordonnées du cabinet.
 
 ## Si ça ne marche pas
+- La page d'accueil affiche **« Cannot GET / »** : Vercel a pris le projet pour un serveur Express au lieu d'un site Vite. Dans Settings > General > **Framework Preset**, choisissez **Vite** (Build Command `npm run build`, Output Directory `dist`), enregistrez, puis Redeploy. Le fichier `vercel.json` du projet force déjà ces réglages.
 - `/api/health` renvoie 404 : Vercel n'a pas vu le dossier `api/`. Dans Settings > General, "Root Directory" doit être le dossier qui contient `package.json`, `api/` et `vercel.json`.
 - `/api/health` renvoie une erreur 500 : ouvrez Vercel > Deployments > Functions/Logs. Cause la plus fréquente : `DATABASE_URL` ou `DATABASE_AUTH_TOKEN` absent ou mal copié (pensez à Redeploy).
 - Changement de mot de passe admin après le premier démarrage : `ADMIN_PASSWORD` ne sert qu'à la **création** du compte. Ensuite, changez-le dans l'application (ou videz la table `staff` dans Turso).
